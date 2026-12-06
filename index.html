@@ -76,26 +76,27 @@ footer{text-align:center;color:var(--sub);font-size:13.5px;padding:24px 16px 40p
 <script>
 const J = [
   {r:'metroid-other-m-wii-ptbr', img:'metroid-other-m', t:'Metroid: Other M', p:'Nintendo Wii', v:'v1.0', extra:'PC (Recomp)'},
-  {r:'xenosaga-1-2-ds-ptbr', img:'xs12-ds', t:'Xenosaga I & II', p:'Nintendo DS', v:'v1.1'},
-  {r:'xenosaga-3-ps2-ptbr', img:'xs3', t:'Xenosaga Episode III: Also sprach Zarathustra', p:'PlayStation 2', v:'v1.3'},
-  {r:'star-ocean-3-ps2-ptbr', img:'so3', t:'Star Ocean: Till the End of Time', p:'PlayStation 2', v:'v1.6'},
-  {r:'star-ocean-5-ps4-ptbr', img:'so5', t:'Star Ocean: Integrity and Faithlessness', p:'PlayStation 4', v:'v1.8', extra:'PC (Recomp)'},
-  {r:'dragon-quest-11-s-ptbr', img:'dq11-s', t:'Dragon Quest XI S: Echoes of an Elusive Age', p:'PC', v:'v1.2'},
-  {r:'dragon-quest-1-2-hd2d-ptbr', img:'dq12-hd2d', t:'Dragon Quest I & II HD-2D Remake', p:'PC', v:'v1.2'},
-  {r:'dragon-quest-8-3ds-ptbr', img:'dq8-3ds', t:'Dragon Quest VIII: Journey of the Cursed King', p:'Nintendo 3DS', v:'v1.7'},
-  {r:'dragon-quest-9-ds-ptbr', img:'dq9-ds', t:'Dragon Quest IX: Sentinels of the Starry Skies', p:'Nintendo DS', v:'v1.4'},
+  {r:'xenosaga-1-2-ds-ptbr', s:'Xenosaga', n:1, img:'xs12-ds', t:'Xenosaga I & II', p:'Nintendo DS', v:'v1.1'},
+  {r:'xenosaga-3-ps2-ptbr', s:'Xenosaga', n:3, img:'xs3', t:'Xenosaga Episode III: Also sprach Zarathustra', p:'PlayStation 2', v:'v1.3'},
+  {r:'star-ocean-3-ps2-ptbr', s:'Star Ocean', n:3, img:'so3', t:'Star Ocean: Till the End of Time', p:'PlayStation 2', v:'v1.6'},
+  {r:'star-ocean-5-ps4-ptbr', s:'Star Ocean', n:5, img:'so5', t:'Star Ocean: Integrity and Faithlessness', p:'PlayStation 4', v:'v1.8', extra:'PC (Recomp)'},
+  {r:'dragon-quest-11-s-ptbr', s:'Dragon Quest', n:11, img:'dq11-s', t:'Dragon Quest XI S: Echoes of an Elusive Age', p:'PC', v:'v1.2'},
+  {r:'dragon-quest-1-2-hd2d-ptbr', s:'Dragon Quest', n:1, img:'dq12-hd2d', t:'Dragon Quest I & II HD-2D Remake', p:'PC', v:'v1.2'},
+  {r:'dragon-quest-8-3ds-ptbr', s:'Dragon Quest', n:8, img:'dq8-3ds', t:'Dragon Quest VIII: Journey of the Cursed King', p:'Nintendo 3DS', v:'v1.7'},
+  {r:'dragon-quest-9-ds-ptbr', s:'Dragon Quest', n:9, img:'dq9-ds', t:'Dragon Quest IX: Sentinels of the Starry Skies', p:'Nintendo DS', v:'v1.4'},
   {r:'final-fantasy-resonance-ptbr', img:'ffrs', t:'Final Fantasy Resonance', p:'PC', v:'v1.1'},
   {r:'eternal-sonata-ps3-ptbr', img:'eternal-sonata', t:'Eternal Sonata', p:'PlayStation 3', v:'v1.0', extra:'PC (Recomp)'},
   {r:'lost-odyssey-ptbr', img:'lost-odyssey', t:'Lost Odyssey', p:'Xbox 360', v:'v1.4', extra:'PC (Recomp)'},
-  {r:'sword-art-online-re-hollow-fragment-ptbr', img:'sao-hf', t:'Sword Art Online Re: Hollow Fragment', p:'PC', v:'v1.2'},
-  {r:'sword-art-online-lost-song-ptbr', img:'sao-ls', t:'Sword Art Online: Lost Song', p:'PC', v:'v1.3'},
-  {r:'accel-world-vs-sword-art-online-ptbr', img:'aw-sao', t:'Accel World VS. Sword Art Online', p:'PC', v:'v1.1'},
+  {r:'sword-art-online-re-hollow-fragment-ptbr', s:'Sword Art Online', n:1, img:'sao-hf', t:'Sword Art Online Re: Hollow Fragment', p:'PC', v:'v1.2'},
+  {r:'sword-art-online-lost-song-ptbr', s:'Sword Art Online', n:2, img:'sao-ls', t:'Sword Art Online: Lost Song', p:'PC', v:'v1.3'},
+  {r:'accel-world-vs-sword-art-online-ptbr', s:'Sword Art Online', n:3, img:'aw-sao', t:'Accel World VS. Sword Art Online', p:'PC', v:'v1.1'},
 ];
 const G = 'https://github.com/dhverso/';
 const grade = document.getElementById('grade'), filtros = document.getElementById('filtros');
-// consoles pela data de lançamento; jogos pela ordem alfabética
+// consoles pela data de lançamento
 const ORDEM = ['PC', 'PlayStation 2', 'Nintendo DS', 'Xbox 360', 'PlayStation 3', 'Nintendo Wii', 'Nintendo 3DS', 'PlayStation 4'];
-J.sort((a, b) => a.t.localeCompare(b.t, 'pt-BR'));
+// jogos agrupados pela série (A-Z; jogo sem série usa o título) e, dentro dela, pela ordem dos jogos
+J.sort((a, b) => (a.s || a.t).localeCompare(b.s || b.t, 'pt-BR') || (a.n || 0) - (b.n || 0));
 const plats = ['Todos', ...[...new Set(J.map(j => j.p))].sort((a, b) => (ORDEM.indexOf(a) + 1 || 99) - (ORDEM.indexOf(b) + 1 || 99))];
 let atual = 'Todos';
 function desenha(){
