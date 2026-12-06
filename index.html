@@ -93,7 +93,10 @@ const J = [
 ];
 const G = 'https://github.com/dhverso/';
 const grade = document.getElementById('grade'), filtros = document.getElementById('filtros');
-const plats = ['Todos', ...new Set(J.map(j => j.p))];
+// consoles pela data de lançamento; jogos pela ordem alfabética
+const ORDEM = ['PC', 'PlayStation 2', 'Nintendo DS', 'Xbox 360', 'PlayStation 3', 'Nintendo Wii', 'Nintendo 3DS', 'PlayStation 4'];
+J.sort((a, b) => a.t.localeCompare(b.t, 'pt-BR'));
+const plats = ['Todos', ...[...new Set(J.map(j => j.p))].sort((a, b) => (ORDEM.indexOf(a) + 1 || 99) - (ORDEM.indexOf(b) + 1 || 99))];
 let atual = 'Todos';
 function desenha(){
   grade.innerHTML = '';
