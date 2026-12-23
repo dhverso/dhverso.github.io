@@ -99,7 +99,9 @@ const J = [
 const G = 'https://github.com/dhverso/';
 const grade = document.getElementById('grade'), filtros = document.getElementById('filtros');
 // consoles pela data de lançamento
-const ORDEM = ['PC', 'PlayStation 2', 'Nintendo DS', 'Xbox 360', 'PlayStation 3', 'Nintendo Wii', 'Nintendo 3DS', 'PlayStation 4'];
+const ORDEM = ['PC', 'PlayStation 2', 'Game Boy Advance', 'Nintendo DS', 'PSP', 'Xbox 360', 'PlayStation 3', 'Nintendo Wii', 'Nintendo 3DS', 'PlayStation 4'];
+// o menu mostra a sigla; a etiqueta de cada jogo, o nome completo
+const SIGLA = {'PlayStation 2': 'PS2', 'Game Boy Advance': 'GBA', 'Nintendo DS': 'NDS', 'PlayStation 3': 'PS3', 'Nintendo Wii': 'Wii', 'Nintendo 3DS': '3DS', 'PlayStation 4': 'PS4'};
 // jogos agrupados pela série (A-Z; jogo sem série usa o título) e, dentro dela, pela ordem dos jogos
 J.sort((a, b) => (a.s || a.t).localeCompare(b.s || b.t, 'pt-BR') || (a.n || 0) - (b.n || 0));
 const plats = ['Todos', ...[...new Set(J.map(j => j.p))].sort((a, b) => (ORDEM.indexOf(a) + 1 || 99) - (ORDEM.indexOf(b) + 1 || 99))];
@@ -116,7 +118,7 @@ function desenha(){
   });
 }
 plats.forEach(p => {
-  const b = document.createElement('button'); b.textContent = p; if (p === atual) b.className = 'ativo';
+  const b = document.createElement('button'); b.textContent = SIGLA[p] || p; b.title = p; if (p === atual) b.className = 'ativo';
   b.onclick = () => { atual = p; [...filtros.children].forEach(x => x.className = x === b ? 'ativo' : ''); desenha(); };
   filtros.appendChild(b);
 });
