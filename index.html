@@ -85,7 +85,7 @@ const J = [
   {r:'metroid-other-m-wii-ptbr', img:'metroid-other-m', t:'Metroid: Other M', p:'Nintendo Wii', v:'v1.0.3', extra:'PC (Recomp)'},
   {r:'rogue-galaxy-ps2-ptbr', img:'rogue-galaxy', t:'Rogue Galaxy', p:'PlayStation 2', v:'v1.0.3'},
   {r:'xenosaga-1-2-ds-ptbr', s:'Xenosaga', n:1, img:'xs12-ds', t:'Xenosaga I & II', p:'Nintendo DS', v:'v1.2.4'},
-  {r:'xenosaga-3-ps2-ptbr', s:'Xenosaga', n:3, img:'xs3', t:'Xenosaga Episode III: Also sprach Zarathustra', p:'PlayStation 2', v:'v1.4.5'},
+  {r:'xenosaga-3-ps2-ptbr', s:'Xenosaga', n:3, img:'xs3', t:'Xenosaga Episode III: Also sprach Zarathustra', p:'PlayStation 2', v:'v1.4.5', extra:'PC (Recomp)'},
   {r:'star-ocean-3-ps2-ptbr', s:'Star Ocean', n:3, img:'so3', t:'Star Ocean: Till the End of Time', p:'PlayStation 2', v:'v1.9.1'},
   {r:'star-ocean-5-ps4-ptbr', s:'Star Ocean', n:5, img:'so5', t:'Star Ocean: Integrity and Faithlessness', p:'PlayStation 4', v:'v1.9.3', extra:'PC (Recomp)'},
   {r:'dragon-quest-11-s-ptbr', s:'Dragon Quest', n:11, img:'dq11-s', t:'Dragon Quest XI S: Echoes of an Elusive Age', p:'PC', v:'v1.4.4'},
@@ -102,16 +102,18 @@ const J = [
 const G = 'https://github.com/dhverso/';
 const grade = document.getElementById('grade'), filtros = document.getElementById('filtros');
 // consoles pela data de lançamento
-const ORDEM = ['PC', 'PlayStation 2', 'Game Boy Advance', 'Nintendo DS', 'PSP', 'Xbox 360', 'PlayStation 3', 'Nintendo Wii', 'Nintendo 3DS', 'PlayStation 4'];
+const ORDEM = ['PC', 'PlayStation', 'PlayStation 2', 'Game Boy Advance', 'Nintendo DS', 'PSP', 'Xbox 360', 'PlayStation 3', 'Nintendo Wii', 'Nintendo 3DS', 'PlayStation 4'];
 // o menu mostra a sigla; a etiqueta de cada jogo, o nome completo
-const SIGLA = {'PlayStation 2': 'PS2', 'Game Boy Advance': 'GBA', 'Nintendo DS': 'NDS', 'PlayStation 3': 'PS3', 'Nintendo Wii': 'Wii', 'Nintendo 3DS': '3DS', 'PlayStation 4': 'PS4'};
+const SIGLA = {'PlayStation': 'PS1', 'PlayStation 2': 'PS2', 'Game Boy Advance': 'GBA', 'Nintendo DS': 'NDS', 'PlayStation 3': 'PS3', 'Nintendo Wii': 'Wii', 'Nintendo 3DS': '3DS', 'PlayStation 4': 'PS4'};
 // jogos agrupados pela série (A-Z; jogo sem série usa o título) e, dentro dela, pela ordem dos jogos
 J.sort((a, b) => (a.s || a.t).localeCompare(b.s || b.t, 'pt-BR') || (a.n || 0) - (b.n || 0));
-const plats = ['Todos', ...[...new Set(J.map(j => j.p))].sort((a, b) => (ORDEM.indexOf(a) + 1 || 99) - (ORDEM.indexOf(b) + 1 || 99))];
+// todas as plataformas de um jogo; 'PC (Recomp)' entra em PC
+const platsDe = j => [j.p, j.extra].filter(Boolean).map(p => p.replace(' (Recomp)', ''));
+const plats = ['Todos', ...[...new Set(J.flatMap(platsDe))].sort((a, b) => (ORDEM.indexOf(a) + 1 || 99) - (ORDEM.indexOf(b) + 1 || 99))];
 let atual = 'Todos';
 function desenha(){
   grade.innerHTML = '';
-  J.filter(j => atual === 'Todos' || j.p === atual || (j.extra || '').split(' ')[0] === atual).forEach(j => {
+  J.filter(j => atual === 'Todos' || platsDe(j).includes(atual)).forEach(j => {
     const c = document.createElement('article'); c.className = 'card';
     c.innerHTML = `<a class="capa" href="${G}${j.r}" style="--bg:url(imagens/${j.img}.jpg)"><img src="imagens/${j.img}.jpg" alt="${j.t}" loading="lazy"></a>
       <div class="info"><h2>${j.t}</h2>
