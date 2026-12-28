@@ -16,7 +16,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
 a{color:var(--acc)}
-header{padding:36px 16px 32px;text-align:center;background:radial-gradient(ellipse at top,#232a5a 0%,var(--bg) 70%)}
+html{scroll-behavior:smooth}
+header{position:relative;padding:36px 16px 32px;text-align:center;background:radial-gradient(ellipse at top,#232a5a 0%,var(--bg) 70%)}
+.apoiar{position:absolute;top:16px;right:16px;padding:6px 14px;background:var(--card);border:1px solid var(--borda);border-radius:999px;color:var(--txt);font-size:14px;text-decoration:none}
+.apoiar:hover{border-color:var(--acc);color:var(--acc)}
 .emblema{display:block;width:120px;height:120px;margin:0 auto 10px;border-radius:50%;filter:drop-shadow(0 0 18px rgba(118,236,226,.25))}
 .logo{font-size:clamp(40px,8vw,72px);font-weight:800;letter-spacing:1px;margin:0;
   background:linear-gradient(180deg,#e6fbff 0%,var(--acc) 45%,#2e7f9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -55,6 +58,7 @@ footer{text-align:center;color:var(--sub);font-size:13.5px;padding:24px 16px 40p
 </head>
 <body>
 <header>
+  <a class="apoiar" href="#apoio">☕ Apoiar</a>
   <img class="emblema" src="imagens/emblema.png" alt="" width="120" height="120">
   <h1 class="logo">DH<span>verso</span></h1>
   <p class="lema">Traduções de jogos para o português do Brasil, feitas por fãs.</p>
@@ -71,7 +75,7 @@ footer{text-align:center;color:var(--sub);font-size:13.5px;padding:24px 16px 40p
     testes no emulador ou no PC antes de cada versão. As traduções usaram ferramentas de IA, sempre com revisão.</p>
     <p>Achou um erro? Abra uma <em>issue</em> na página do projeto. Toda correção ajuda.</p>
   </section>
-  <section class="apoio">
+  <section class="apoio" id="apoio">
     <h3>Apoie o DHverso ☕</h3>
     <p>As traduções são e sempre serão grátis. Se quiser ajudar com os custos do site e das ferramentas, qualquer valor é
     bem-vindo. A doação é opcional e não libera nada a mais.</p>
