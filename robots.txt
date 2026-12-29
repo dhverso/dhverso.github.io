@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dhverso.com.br/sitemap.xml
