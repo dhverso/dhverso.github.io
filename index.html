@@ -27,6 +27,10 @@ header{position:relative;padding:36px 16px 32px;text-align:center;background:rad
   background:linear-gradient(180deg,#e6fbff 0%,var(--acc) 45%,#2e7f9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo span{color:var(--txt);-webkit-text-fill-color:var(--txt)}
 .lema{margin:8px auto 0;max-width:640px;color:var(--sub);font-size:18px}
+.redes{display:flex;justify-content:center;gap:10px;margin:16px 0 0}
+.redes a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--card);border:1px solid var(--borda);border-radius:999px;color:var(--txt);font-size:15px;text-decoration:none}
+.redes a:hover{border-color:var(--acc);color:var(--acc)}
+.redes svg{width:17px;height:17px;fill:currentColor}
 .faixa{height:3px;max-width:520px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--acc2),var(--acc),transparent);border-radius:3px}
 main{max-width:1180px;margin:0 auto;padding:8px 16px 48px}
 .busca{position:relative;max-width:560px;margin:8px auto 18px;scroll-margin-top:16px}
@@ -39,7 +43,7 @@ main{max-width:1180px;margin:0 auto;padding:8px 16px 48px}
 .breve{margin:56px 0 0;padding:26px 24px 28px;background:linear-gradient(180deg,#1b1740,#12152c);border:1px solid #4b3a86;border-radius:18px}
 .breve h2{margin:0 0 4px;text-align:center;font-size:26px}
 .breve>p{margin:0 0 20px;text-align:center;color:var(--sub);text-wrap:balance}
-.breve ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.breve ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:0;padding:0;list-style:none}
 .breve li{background:var(--card);border:1px solid var(--borda);border-radius:12px;overflow:hidden}
 .breve img{display:block;width:100%;height:auto;aspect-ratio:1400/396;object-fit:cover}
 .breve div{padding:10px 13px 13px}
@@ -103,6 +107,10 @@ footer{text-align:center;color:var(--sub);font-size:13.5px;padding:24px 16px 40p
   <img class="emblema" src="imagens/emblema.png" alt="" width="120" height="120">
   <h1 class="logo">DH<span>verso</span></h1>
   <p class="lema">Traduções de jogos para o português do Brasil, feitas por fãs.</p>
+  <nav class="redes" aria-label="Redes sociais">
+    <a href="https://x.com/dhverso" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@dhverso</a>
+    <a href="https://www.youtube.com/@dhversobr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>YouTube</a>
+  </nav>
   <div class="faixa"></div>
 </header>
 <main>
@@ -123,6 +131,8 @@ footer{text-align:center;color:var(--sub);font-size:13.5px;padding:24px 16px 40p
       <li><img src="imagens/dragon-quest-5.jpg" alt="Dragon Quest V: Hand of the Heavenly Bride" width="960" height="272" loading="lazy"><div><b>Dragon Quest V: Hand of the Heavenly Bride</b><span class="tag">Nintendo DS</span><span class="tag data">Em testes</span></div></li>
       <li><img src="imagens/dragon-quest-6.jpg" alt="Dragon Quest VI: Realms of Revelation" width="960" height="272" loading="lazy"><div><b>Dragon Quest VI: Realms of Revelation</b><span class="tag">Nintendo DS</span><span class="tag data">Em testes</span></div></li>
       <li><img src="imagens/dragon-quest-3.jpg" alt="Dragon Quest III HD-2D Remake" width="960" height="272" loading="lazy"><div><b>Dragon Quest III HD-2D Remake</b><span class="tag">PC</span><span class="tag data">Em tradução</span></div></li>
+      <li><img src="imagens/attack-on-titan-2.jpg" alt="Attack on Titan 2" width="960" height="272" loading="lazy"><div><b>Attack on Titan 2</b><span class="tag">PC</span><span class="tag data">Em testes</span></div></li>
+      <li><img src="imagens/edge-of-eternity.jpg" alt="Edge of Eternity" width="960" height="272" loading="lazy"><div><b>Edge of Eternity</b><span class="tag">PC</span><span class="tag data">Em testes</span></div></li>
     </ul>
   </section>
 
