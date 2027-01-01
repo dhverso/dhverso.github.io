@@ -29,6 +29,18 @@ header{position:relative;padding:36px 16px 32px;text-align:center;background:rad
 .lema{margin:8px auto 0;max-width:640px;color:var(--sub);font-size:18px}
 .faixa{height:3px;max-width:520px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--acc2),var(--acc),transparent);border-radius:3px}
 main{max-width:1180px;margin:0 auto;padding:8px 16px 48px}
+.busca{position:relative;max-width:560px;margin:8px auto 18px;scroll-margin-top:16px}
+.busca input{width:100%;padding:13px 20px 13px 48px;background:var(--card);color:var(--txt);border:1px solid var(--borda);border-radius:999px;font:inherit;font-size:16px;outline:none}
+.busca input::placeholder{color:var(--sub)}
+.busca input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(118,236,226,.15)}
+.busca svg{position:absolute;left:18px;top:50%;width:19px;height:19px;transform:translateY(-50%);stroke:var(--sub);pointer-events:none}
+.achados{text-align:center;color:var(--sub);font-size:14.5px;margin:-12px 0 18px}
+.vazio{grid-column:1/-1;text-align:center;color:var(--sub);padding:36px 16px;font-size:17px}
+.paginas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:30px 0 0}
+.paginas button{min-width:44px;height:44px;padding:0 14px;background:var(--card);color:var(--txt);border:1px solid var(--borda);border-radius:10px;font:inherit;font-size:15px;cursor:pointer}
+.paginas button.ativo{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.paginas button:not(.ativo):not(:disabled):hover{border-color:var(--acc);color:var(--acc)}
+.paginas button:disabled{opacity:.35;cursor:default}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 28px}
 .filtros button{background:var(--card);color:var(--txt);border:1px solid var(--borda);border-radius:999px;padding:7px 16px;font-size:15px;cursor:pointer}
 .filtros button.ativo,.filtros button:hover{border-color:var(--acc);color:var(--acc)}
@@ -80,8 +92,14 @@ footer{text-align:center;color:var(--sub);font-size:13.5px;padding:24px 16px 40p
   <div class="faixa"></div>
 </header>
 <main>
+  <div class="busca" id="topo" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <input type="search" id="busca" placeholder="Buscar jogo, série ou console" aria-label="Buscar jogo, série ou console" autocomplete="off">
+  </div>
   <div class="filtros" id="filtros"></div>
+  <p class="achados" id="achados" aria-live="polite"></p>
   <div class="grade" id="grade"></div>
+  <nav class="paginas" id="paginas" aria-label="Páginas"></nav>
 
   <section class="apoio" id="apoio">
     <img src="imagens/emblema.png" alt="" width="76" height="76" loading="lazy">
@@ -152,10 +170,25 @@ J.sort((a, b) => (a.s || a.t).localeCompare(b.s || b.t, 'pt-BR') || (a.n || 0) -
 // todas as plataformas de um jogo; 'PC (Recomp)' entra em PC
 const platsDe = j => [j.p, j.extra].filter(Boolean).map(p => p.replace(' (Recomp)', ''));
 const plats = ['Todos', ...[...new Set(J.flatMap(platsDe))].sort((a, b) => (ORDEM.indexOf(a) + 1 || 99) - (ORDEM.indexOf(b) + 1 || 99))];
-let atual = 'Todos';
+const POR_PAGINA = 9;
+// busca sem acento nem maiúscula, com ph = f (fantasia); cada palavra digitada tem de começar uma palavra do jogo
+const limpa = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ph/g, 'f').replace(/[^a-z0-9]+/g, ' ').trim();
+// título, série, consoles, número do endereço (IX = 9) e apelido da série (dq, dq9, bof4, sao)
+J.forEach(j => {
+  const ap = j.s ? j.s.split(' ').map(x => x[0]).join('') : '', num = (j.u.match(/\d+/g) || []);
+  j.busca = limpa([j.t, j.s, j.u, ap, ...num.map(x => ap + x), ...platsDe(j), ...platsDe(j).map(p => SIGLA[p]), j.extra].filter(Boolean).join(' ')).split(' ');
+});
+// o endereço guarda a busca: quem abre um jogo e volta cai no mesmo lugar
+const url = new URLSearchParams(location.search), campo = document.getElementById('busca');
+let atual = plats.includes(url.get('console')) ? url.get('console') : 'Todos', pagina = parseInt(url.get('pagina')) || 1;
+campo.value = url.get('busca') || '';
 function desenha(){
+  const palavras = limpa(campo.value).split(' ').filter(Boolean);
+  const lista = J.filter(j => (atual === 'Todos' || platsDe(j).includes(atual)) && palavras.every(p => j.busca.some(x => x.startsWith(p))));
+  const total = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+  pagina = Math.min(Math.max(pagina, 1), total);
   grade.innerHTML = '';
-  J.filter(j => atual === 'Todos' || platsDe(j).includes(atual)).forEach(j => {
+  lista.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA).forEach(j => {
     const c = document.createElement('article'); c.className = 'card';
     c.innerHTML = `<a class="capa" href="${j.u}/" style="--bg:url(imagens/${j.img}.jpg)"><img src="imagens/${j.img}.jpg" alt="${j.t}" loading="lazy"></a>
       <div class="info"><h2><a href="${j.u}/">${j.t}</a></h2>
@@ -163,12 +196,34 @@ function desenha(){
       <div class="botoes"><a class="baixar" href="${G}${j.r}/releases/latest">Baixar</a><a class="projeto" href="${j.u}/">Ver a tradução</a></div></div>`;
     grade.appendChild(c);
   });
+  if (!lista.length) grade.innerHTML = '<p class="vazio">Ainda não tem esse por aqui. <a href="#sugerir">Sugira o jogo</a>!</p>';
+  document.getElementById('achados').textContent = lista.length + (lista.length === 1 ? ' jogo' : ' jogos');
+  [...filtros.children].forEach(b => b.className = b.title === atual ? 'ativo' : '');
+  const nav = document.getElementById('paginas'); nav.innerHTML = '';
+  const botao = (texto, alvo, rotulo) => {
+    const b = document.createElement('button'); b.textContent = texto; b.setAttribute('aria-label', rotulo);
+    if (alvo === pagina) { b.className = 'ativo'; b.setAttribute('aria-current', 'page'); }
+    b.disabled = alvo < 1 || alvo > total;
+    b.onclick = () => { pagina = alvo; desenha(); document.getElementById('topo').scrollIntoView(); };
+    nav.appendChild(b);
+  };
+  if (total > 1) {
+    botao('‹', pagina - 1, 'Página anterior');
+    for (let i = 1; i <= total; i++) botao(i, i, 'Página ' + i);
+    botao('›', pagina + 1, 'Próxima página');
+  }
+  const q = new URLSearchParams();
+  if (campo.value.trim()) q.set('busca', campo.value.trim());
+  if (atual !== 'Todos') q.set('console', atual);
+  if (pagina > 1) q.set('pagina', pagina);
+  history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash);
 }
 plats.forEach(p => {
-  const b = document.createElement('button'); b.textContent = SIGLA[p] || p; b.title = p; if (p === atual) b.className = 'ativo';
-  b.onclick = () => { atual = p; [...filtros.children].forEach(x => x.className = x === b ? 'ativo' : ''); desenha(); };
+  const b = document.createElement('button'); b.textContent = SIGLA[p] || p; b.title = p;
+  b.onclick = () => { atual = p; pagina = 1; desenha(); };
   filtros.appendChild(b);
 });
+campo.oninput = () => { pagina = 1; desenha(); };
 desenha();
 // versão mais recente direto do GitHub (se a API responder; senão fica a versão escrita acima)
 J.forEach(j => fetch(`https://api.github.com/repos/dhverso/${j.r}/releases/latest`).then(r => r.ok ? r.json() : null)
