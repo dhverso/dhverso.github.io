@@ -44,6 +44,9 @@ main{max-width:1180px;margin:0 auto;padding:8px 16px 48px}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 28px}
 .filtros button{background:var(--card);color:var(--txt);border:1px solid var(--borda);border-radius:999px;padding:7px 16px;font-size:15px;cursor:pointer}
 .filtros button.ativo,.filtros button:hover{border-color:var(--acc);color:var(--acc)}
+.filtros button:nth-child(-n+3){background:#241a4a;border-color:var(--acc2);color:#cbb8ff}
+.filtros button:nth-child(-n+3):hover{background:#33246a;color:#fff}
+.filtros button:nth-child(-n+3).ativo{background:#7a48ea;border-color:#a98bff;color:#fff}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;align-items:stretch}
 .card{background:var(--card);border:1px solid var(--borda);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-3px);border-color:var(--acc)}
